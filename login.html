@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Welcome</h2>
+    <p class="subtitle">Login to use Calculator</p>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()" style="background:#ff4b7d;">Login</button>
+
+    <p id="error" style="color:red; font-weight:bold;"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+
+let u = document.getElementById("username").value;
+let p = document.getElementById("password").value;
+
+if(u==="admin" && p==="1234"){
+    localStorage.setItem("user", u);
+window.location.href="calculator.html";
+
+}
+else{
+    document.getElementById("error").innerText="Wrong login!";
+}
+
+}
+document.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        login();
+    }
+});
+
+
+</script>
+
+</body>
+</html>

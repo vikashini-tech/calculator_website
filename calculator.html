@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(45deg,#ff9ff3,#feca57,#48dbfb,#1dd1a1);
+    background-size:400% 400%;
+    animation: bg 12s infinite alternate;
+    margin:0;
+    transition:0.4s;
+}
+
+@keyframes bg{
+    0%{background-position:left;}
+    100%{background-position:right;}
+}
+
+/* Calculator box */
+.box{
+    background:white;
+    padding:20px;
+    margin:40px auto;
+    width:320px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+input{
+    width:85%;
+    padding:8px;
+    margin:5px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    padding:8px 12px;
+    margin:4px;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+/* HISTORY BOX */
+#historyBox{
+    background:#f1f1f1;
+    border-radius:8px;
+    padding:5px;
+}
+
+ul{
+    text-align:left;
+    max-height:100px;
+    overflow:auto;
+}
+
+/* DARK MODE — SAFE VERSION */
+.dark{
+    background:#111;
+}
+
+.dark .box{
+    background:#2b2b2b;
+    color:white;
+}
+
+.dark input{
+    background:#444;
+    color:white;
+    border:1px solid #777;
+}
+
+.dark #historyBox{
+    background:#333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h3 id="welcome"></h3>
+<h4 id="clock"></h4>
+
+<h2>Calculator</h2>
+<p>Do your calculations below 👇</p>
+
+<input type="number" id="num1" placeholder="First number">
+<input type="number" id="num2" placeholder="Second number">
+
+<br>
+
+<button onclick="playSound(); calculate('+')" style="background:#ff7675;">+</button>
+<button onclick="playSound(); calculate('-')" style="background:#00cec9;">-</button>
+<button onclick="playSound(); calculate('*')" style="background:#fdcb6e;">*</button>
+<button onclick="playSound(); calculate('/')" style="background:#6c5ce7;">/</button>
+
+<br>
+
+<button onclick="playSound(); toggleTheme()" style="background:#0984e3;">Toggle Theme</button>
+<button onclick="playSound(); square()" style="background:#00b894;">x²</button>
+<button onclick="playSound(); sqrt()" style="background:#e17055;">√x</button>
+
+<br>
+
+<button onclick="playSound(); clearAll()" style="background:#636e72;">Clear</button>
+<button onclick="playSound(); logout()" style="background:#ff4b7d;">Logout</button>
+
+<h3 id="result"></h3>
+
+<h4>History</h4>
+<div id="historyBox">
+    <ul id="history"></ul>
+</div>
+
+<p style="margin-top:20px;font-size:12px;">
+Created by Vikashini
+</p>
+
+</div>
+
+<audio id="clickSound" src="click.mp3"></audio>
+
+<script>
+
+function playSound(){
+    let sound=document.getElementById("clickSound");
+    sound.currentTime=0;
+    sound.play().catch(()=>{});
+}
+
+function addHistory(text){
+    let item=document.createElement("li");
+    item.textContent=text;
+    document.getElementById("history").appendChild(item);
+}
+
+function calculate(op){
+    let a=parseFloat(num1.value);
+    let b=parseFloat(num2.value);
+
+    if(isNaN(a) || isNaN(b)){
+        result.innerText="Enter numbers!";
+        return;
+    }
+
+    let r;
+    if(op==="+") r=a+b;
+    if(op==="-") r=a-b;
+    if(op==="*") r=a*b;
+    if(op==="/") r=b!==0 ? a/b : "Cannot divide by 0";
+
+    result.innerText="Result: "+r;
+    addHistory(a+" "+op+" "+b+" = "+r);
+}
+
+function square(){
+    let a=parseFloat(num1.value);
+    if(isNaN(a)) return;
+    let r=a*a;
+    result.innerText="Result: "+r;
+    addHistory(a+"² = "+r);
+}
+
+function sqrt(){
+    let a=parseFloat(num1.value);
+    if(isNaN(a)) return;
+    let r=Math.sqrt(a);
+    result.innerText="Result: "+r;
+    addHistory("√"+a+" = "+r);
+}
+
+/* CLEAR EVERYTHING (FIXED) */
+function clearAll(){
+    num1.value="";
+    num2.value="";
+    result.innerText="";
+    document.getElementById("history").innerHTML="";
+}
+
+/* DARK MODE */
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+
+function logout(){
+    window.location.href="login.html";
+}
+
+window.onload=function(){
+    let name=localStorage.getItem("user");
+    if(name){
+        welcome.innerText="Welcome, "+name+" 👋";
+    }
+}
+
+/* CLOCK */
+setInterval(()=>{
+    clock.innerText=new Date().toLocaleTimeString();
+},1000);
+
+</script>
+
+</body>
+</html>
